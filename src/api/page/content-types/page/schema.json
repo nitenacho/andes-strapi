@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": "Páginas web a monitorear visualmente"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string",
+      "required": true
+    },
+    "URL": {
+      "type": "string",
+      "required": true
+    },
+    "IsActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "Brand": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::brand.brand",
+      "inversedBy": "pages"
+    },
+    "Category": {
+      "type": "enumeration",
+      "enum": ["Home", "SUV", "Pickup", "Cargo", "Vans", "Camiones"],
+      "default": "Home"
+    },
+    "IgnoreSelectors": {
+      "type": "json"
+    },
+    "Viewport": {
+      "type": "enumeration",
+      "enum": ["Desktop", "Mobile", "Tablet"],
+      "default": "Desktop"
+    }
+  }
+}
